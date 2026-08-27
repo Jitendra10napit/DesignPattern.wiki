@@ -1,3 +1,7 @@
+
+<img width="1033" height="1261" alt="image" src="https://github.com/user-attachments/assets/77b61d28-fc95-4031-9175-ada3e9ae5b01" />
+
+
 <html>
 <body>
 <!--StartFragment--><blockquote data-start="225" data-end="382"><p data-start="227" data-end="382" class="PDq2pG_selectionAnchorContainer"><strong data-start="227" data-end="382">gency IdP proves who the user is → Duende IdentityServer brokers that identity → Portal establishes its own application session using a secure cookie.</strong><span aria-hidden="true" class="PDq2pG_selectionAnchor"></span></p>
