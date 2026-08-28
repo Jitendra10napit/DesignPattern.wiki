@@ -5,6 +5,7 @@ WHAT IT DOES (one line)
 export, identifies the format (sniff), routes it to the best decoder/driver,
 transcodes it to H.264 MP4, and returns per-file results + metadata to the
 caller (MediaService).
+<img width="743" height="727" alt="image" src="https://github.com/user-attachments/assets/0008e0a9-d412-4cf7-8a61-7f34287497fb" />
 
 BLOCK DIAGRAM
 
