@@ -48,7 +48,6 @@ BLOCK DIAGRAM
                           |      H.264 MP4 output + ConvertResult/           |
                           |      SniffResult/CCTVResult (metadata JSON)      |
                           +------------------------------------------------+
-
 STAGE-BY-STAGE DESCRIPTION
 
 1. Host & argument binding — Apps/CCTV2
