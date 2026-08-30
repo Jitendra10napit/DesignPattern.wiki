@@ -138,3 +138,44 @@ Question
 		5. Can you use websocket for quotes fetching
 		6. how you handle aggregator of multiple API calls
        3. what is distributed caching
+
+
+        OOPS
+ Microservice pattern and style
+ retry
+ ceruit breaker 
+ CQRS
+ strangles 
+ SAGA- coeriography
+ dotnet core middleware 
+ custome middle 
+ scope of dontet
+
+ dotnet 8 with c# 12 feature
+
+ middleware and custom 
+
+ web api versioning 
+ security=> authentication authorizations
+ JWT- client credentailsm auth 2.0 
+ open id
+
+ sql injectionsm, xss,   
+ input valations
+ hardcoded sql query
+
+ api response => gzip how to increase api response 
+
+
+ sql indexing, sql store procedure performance 
+ sql, query optimization
+
+
+ CI/CD=> pipeline 
+ owasp top 10 
+
+
+ security
+ performance
+ confidance
+ commnunication
