@@ -119,3 +119,22 @@
 		Default constructor of B
 		Default constructor of C
 		
+
+
+Question
+ 
+	1. Draw a high level system diagram for insurance domain.  
+		1. Design multi tenant application
+		2. you application will call multiple external insurance provides to fetch quotes
+		3. the response should be in 3sec
+		4. There will be tenant specific rule on top of the quotes 
+		5. Rate limit
+		6. Resilience, reliability, retry, polly, caching
+	2. Interview question 
+		1. What is async design?
+		2. How to authorize microservice communication
+		3. What is openid + duendo
+		4. How you manage sequential picking the messages form service bus
+		5. Can you use websocket for quotes fetching
+		6. how you handle aggregator of multiple API calls
+       3. what is distributed caching
