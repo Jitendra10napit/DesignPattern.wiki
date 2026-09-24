@@ -1,120 +1,1120 @@
-1. C# / .NET
+Below is the **deduplicated, topic-wise, Wiki-ready master question bank**. I consolidated overlapping questions—for example, API security/JWT, exception handling, performance, DI lifetimes, and SQL optimization—so the same concept is not repeated.
 
-Be ready for:
+# .NET Full Stack / Azure / GenAI — Senior Developer & Architect Interview Question Bank
 
-• Interface vs Abstract Class
-• SOLID principles with real examples
-• Dependency Injection + service lifetimes
-• async/await + Task
-• IEnumerable vs IQueryable
-• Delegates and Events
-• Exception handling
-• Design Patterns
-• Clean Architecture
+**Target:** Senior Software Engineer / Technical Lead / .NET Architect
+**Focus:** C# • .NET • ASP.NET Core • EF Core • SQL Server • Angular • Azure • Architecture • GenAI • Production Scenarios
 
-💻 Coding:
-“Find the second-highest salary without using TOP.”
+---
 
-🔥 2. [ASP.NET](https://www.linkedin.com/safety/go/?url=http%3A%2F%2FASP%2ENET&urlhash=plA_&mt=xmpzzUUEsYfYmEawBoHRHJzfZXeGMxdSIHxy8NHmTZyS8s2JOk6RETGYDLrfNWL41FwP-N1erx4ZkPQuwkBcaYm1EZ2MUiA9rO8QJPXws7tRWYF4NfoJ&isSdui=true) CORE / WEB API
+# .NET Full Stack / Azure / GenAI
 
-Expect practical questions:
+## Senior Developer & Architect Interview Question Bank
 
-• Explain the Middleware pipeline.
-• JWT Authentication flow?
-• Authentication vs Authorization?
-• Global exception handling?
-• API versioning?
-• How do you secure an API?
-• How do you improve API performance?
-• How would you design a scalable REST API?
+**Purpose:**
+A structured, reusable interview preparation guide covering C#, .NET, ASP.NET Core, EF Core, SQL Server, Angular, Azure, System Design, GenAI/Agentic AI, and production troubleshooting.
 
-🔥 3. SQL SERVER
+**Target Roles:**
 
-Don’t skip database fundamentals.
+* Senior Software Engineer
+* Technical Lead
+* Lead Developer
+* .NET Architect
+* Solution Architect
+* Full Stack Engineer
 
-Prepare:
+---
 
-• Joins
-• CTE
-• Window Functions
-• Indexes
-• Query optimization
-• Transactions
-• Stored Procedures
-• Database normalization
+# 1. C# / .NET
 
-Scenario:
+## 1.1 C# Fundamentals
 
-“Your SQL query takes 8 seconds in production. What will you investigate?”
+1. What is the difference between an **Interface and an Abstract Class**?
+2. Explain **value types vs reference types**.
+3. Explain **stack vs heap memory** in .NET.
+4. What is **boxing and unboxing**?
+5. What is the difference between `const`, `readonly`, and `static readonly`?
+6. What is the difference between `ref`, `out`, and `in` parameters?
+7. What are **delegates**?
+8. What are **events** and how are they different from delegates?
+9. What are **generics** and why are they useful?
+10. What is the difference between `==` and `.Equals()`?
+11. What is the difference between `String`, `StringBuilder`, and immutable strings?
+12. What is **Garbage Collection** in .NET?
+13. Explain **IDisposable** and the `using` statement.
+14. What are **managed and unmanaged resources**?
+15. What are concurrent collections? When would you use `ConcurrentDictionary`?
+16. What is thread safety?
+17. What is a race condition?
+18. What is a deadlock and how can you prevent it?
 
-🔥 4. REACT / FRONTEND
+---
 
-Prepare:
+## 1.2 SOLID Principles
 
-• useState vs useEffect
-• useMemo vs useCallback
-• Context API
-• Component design
-• API integration
-• Lazy loading
-• Preventing unnecessary re-renders
-• Frontend performance
+19. Explain all five **SOLID principles** with real-world examples.
+20. Explain **Single Responsibility Principle** with an enterprise example.
+21. Explain **Open/Closed Principle** with an example.
+22. Explain **Liskov Substitution Principle** with an example.
+23. Explain **Interface Segregation Principle** with an example.
+24. Explain **Dependency Inversion Principle** with an example.
+25. Give an example where violating SOLID created a maintainability problem.
 
-🔥 5. AZURE
+---
 
-Current EY roles emphasize Azure services.
+## 1.3 Dependency Injection
 
-Know:
+26. What is Dependency Injection?
+27. Why is Dependency Injection used in ASP.NET Core?
+28. Explain:
 
-• App Service
-• Azure Functions
-• Azure Storage
-• Azure SQL
-• Service Bus
-• Azure AI Foundry
-• Azure OpenAI
-• Monitoring
-• Entra ID
-• AKS / Containers
+* Singleton
+* Scoped
+* Transient
 
-🔥 6. GENAI + AGENTIC AI
+29. How do you decide which DI lifetime to use?
+30. What happens if a **Singleton depends on a Scoped service**?
+31. Give a real-world example of each DI lifetime.
+32. How does the ASP.NET Core DI container resolve dependencies?
 
-This is where the interview bar is changing.
+---
 
-Prepare:
+## 1.4 Async / Await / Task
 
-• What is RAG?
-• Embeddings vs Vector Search?
-• Azure AI Search?
-• What is Semantic Kernel?
-• What is MCP?
-• How would you build an AI agent?
-• How do you connect an LLM with enterprise APIs?
-• How do you secure an AI application?
-• How do you evaluate AI-generated responses?
+33. Explain `async` and `await`.
+34. What is the difference between `Task`, `Task<T>`, and `ValueTask<T>`?
+35. Does `async/await` automatically create a new thread?
+36. What is the difference between **parallelism and asynchronous programming**?
+37. When would you use `Task.WhenAll()`?
+38. What problems can occur with `.Result` or `.Wait()`?
+39. How would you process 1,000 independent API calls efficiently?
+40. How would you implement throttling for parallel operations?
 
-🔥 7. PRODUCTION SCENARIOS
+---
 
-❓ API suddenly becomes slow.
+# 2. LINQ / Collections / EF Core
 
-❓ AI response is hallucinating.
+## 2.1 LINQ
 
-❓ Database query becomes expensive.
+41. What is the difference between `IEnumerable<T>` and `IQueryable<T>`?
+42. What is **Deferred Execution** in LINQ?
+43. What is the difference between `FirstOrDefault()` and `SingleOrDefault()`?
+44. What is the difference between `First()`, `FirstOrDefault()`, `Single()`, and `SingleOrDefault()`?
+45. What is the difference between `Select()` and `SelectMany()`?
+46. What is the difference between `Where()` and filtering after materialization?
+47. What happens when you call `ToList()` on an `IQueryable`?
+48. How can LINQ queries negatively affect database performance?
 
-❓ Azure Function starts timing out.
+---
 
-❓ One microservice is unavailable.
+## 2.2 Entity Framework Core
 
-❓ AI application exposes sensitive data.
+49. What is Entity Framework Core?
+50. Explain **Change Tracking** in EF Core.
+51. When would you use `AsNoTracking()`?
+52. What is the **N+1 Query Problem**?
+53. How would you avoid N+1 queries?
+54. When would you use `Include()`?
+55. When would you use **Projection** instead of `Include()`?
+56. What is the difference between eager, lazy, and explicit loading?
+57. How would you optimize a slow EF Core query?
+58. How would you identify the SQL generated by EF Core?
+59. What is the Repository Pattern?
+60. Do you always need the Repository Pattern with EF Core? Explain.
+61. How would you implement transactions in EF Core?
+62. How would you handle optimistic concurrency?
 
-Don’t answer with a single technology.
+---
 
-Explain:
+# 3. Design Patterns & Architecture
 
-PROBLEM → INVESTIGATION → DECISION → IMPLEMENTATION → TRADE-OFF → IMPACT
+## 3.1 Design Patterns
 
-🎯 THE BIG SHIFT
+63. What are Design Patterns?
+64. Explain the difference between **Creational, Structural, and Behavioral patterns**.
+65. Explain Factory Pattern with a real-world example.
+66. Explain Abstract Factory.
+67. Explain Builder Pattern.
+68. Explain Strategy Pattern.
+69. Explain Repository Pattern.
+70. Explain Unit of Work.
+71. Explain Adapter Pattern.
+72. Explain Decorator Pattern.
+73. Explain Facade Pattern.
+74. Explain Mediator Pattern.
+75. Explain Chain of Responsibility.
+76. Which design patterns have you used in your project and why?
 
-A modern .NET Full Stack developer is increasingly expected to understand:
+---
 
-CODE + CLOUD + ARCHITECTURE + AI
+## 3.2 Clean / Layered Architecture
+
+77. Explain **N-Layer Architecture**.
+78. Explain **Clean Architecture**.
+79. What is the difference between Clean Architecture and traditional N-Layer Architecture?
+80. What are the responsibilities of:
+
+* API Layer
+* Application/Business Layer
+* Domain Layer
+* Infrastructure Layer
+
+81. How do you prevent business logic from leaking into controllers?
+82. How would you structure a large .NET solution?
+83. What is Dependency Inversion in Clean Architecture?
+84. How would you make an application testable?
+
+---
+
+# 4. ASP.NET Core / Web API
+
+## 4.1 ASP.NET Core Architecture
+
+85. Explain the architecture of an ASP.NET Core Web API.
+86. Explain the **ASP.NET Core Middleware Pipeline**.
+87. Why does middleware order matter?
+88. What happens when a request enters an ASP.NET Core application?
+89. What is the difference between Middleware, Filters, and Endpoint Filters?
+90. What is Dependency Injection in ASP.NET Core?
+91. What is Model Binding?
+92. What is Model Validation?
+93. What is the difference between `IActionResult`, `ActionResult<T>`, and `IResult`?
+
+---
+
+## 4.2 API Security
+
+94. What is the difference between **Authentication and Authorization**?
+95. Explain the complete **JWT Authentication Flow**.
+96. How would you secure an ASP.NET Core Web API using JWT?
+97. Where should access tokens be stored in a frontend application?
+98. What are Claims and Roles?
+99. How would you implement Role-Based Authorization?
+100. How would you implement Policy-Based Authorization?
+101. What is OAuth 2.0?
+102. What is OpenID Connect?
+103. How would you integrate Microsoft Entra ID with an ASP.NET Core API?
+104. How would you secure communication between microservices?
+105. How would you protect an API from:
+
+* SQL Injection
+* XSS
+* CSRF
+* Brute-force attacks
+* Excessive requests
+
+---
+
+## 4.3 Exception Handling & Logging
+
+106. How would you implement **Global Exception Handling**?
+107. How would you return consistent error responses from an API?
+108. What is `ProblemDetails`?
+109. What information should and should not be logged?
+110. How would you implement structured logging?
+111. How would you correlate logs across microservices?
+112. How would you troubleshoot a production exception?
+
+---
+
+## 4.4 API Design
+
+113. How would you design a scalable REST API?
+114. What makes an API RESTful?
+115. How would you design API versioning?
+116. What are different API versioning strategies?
+117. How would you handle pagination?
+118. How would you implement filtering, sorting, and searching?
+119. How would you design consistent HTTP status codes?
+120. How would you make an API backward compatible?
+121. How would you implement idempotency?
+122. How would you handle API rate limiting and throttling?
+123. How would you implement caching in an API?
+
+---
+
+# 5. API Performance & Scalability
+
+124. How would you improve ASP.NET Core API performance?
+125. How would you identify an API bottleneck?
+126. How would you implement response caching?
+127. When would you use distributed caching such as Redis?
+128. How would you optimize database access?
+129. How would you handle large API responses?
+130. How would you implement pagination efficiently?
+131. How would you handle thousands of concurrent requests?
+132. How would you scale an API horizontally?
+133. What is the difference between **horizontal and vertical scaling**?
+134. How would you design an API to remain available if one dependency fails?
+
+---
+
+# 6. SQL Server
+
+## 6.1 SQL Fundamentals
+
+135. Explain different types of SQL joins.
+136. What is the difference between `INNER JOIN`, `LEFT JOIN`, `RIGHT JOIN`, and `FULL JOIN`?
+137. What are CTEs?
+138. What are Window Functions?
+139. Explain `ROW_NUMBER()`, `RANK()`, and `DENSE_RANK()`.
+140. What is database normalization?
+141. Explain 1NF, 2NF, and 3NF.
+142. What are Stored Procedures?
+143. Stored Procedure vs View vs Function.
+144. What are Transactions?
+145. Explain ACID properties.
+146. What are isolation levels?
+
+---
+
+## 6.2 Indexing
+
+147. What is a database index?
+148. Explain **Clustered vs Non-Clustered Index**.
+149. How does an index improve query performance?
+150. How can too many indexes hurt performance?
+151. What is a composite index?
+152. What is a covering index?
+153. How do you decide which columns should be indexed?
+
+---
+
+## 6.3 SQL Performance
+
+154. A SQL query works with 1,000 records but becomes slow with millions. What would you investigate?
+155. A production SQL query takes 8 seconds. What would you check?
+156. How do you read an **execution plan**?
+157. How do you identify missing indexes?
+158. How would you detect table scans?
+159. How would you optimize joins?
+160. How would you identify blocking?
+161. What causes deadlocks?
+162. How would you troubleshoot a deadlock?
+163. How would you optimize pagination for millions of records?
+
+---
+
+## 6.4 SQL Coding
+
+164. Find the **second-highest salary without using TOP**.
+165. Find the second-highest salary using `DENSE_RANK()`.
+166. Find the highest-paid employee in each department.
+167. Find duplicate records.
+168. Find employees whose salary is greater than the department average.
+169. Find the nth-highest salary.
+170. Find departments having more than N employees.
+
+---
+
+# 7. Angular / Frontend
+
+## 7.1 Angular Fundamentals
+
+171. Explain Angular component architecture.
+172. What is the difference between a Component, Service, Directive, and Pipe?
+173. Explain Angular Dependency Injection.
+174. What is the difference between Reactive Forms and Template-Driven Forms?
+175. How does Angular routing work?
+176. How would you implement route guards?
+177. How would you implement authentication and authorization in Angular?
+
+---
+
+## 7.2 RxJS
+
+178. What are Observables?
+179. Observable vs Promise.
+180. Explain:
+
+* `switchMap`
+* `concatMap`
+* `mergeMap`
+* `exhaustMap`
+
+181. When would you use `switchMap`?
+182. How would you prevent duplicate API requests?
+183. How would you prevent memory leaks from subscriptions?
+184. What is `Subject`?
+185. Difference between Subject and BehaviorSubject.
+
+---
+
+## 7.3 Angular Performance
+
+186. Explain **Default vs OnPush Change Detection**.
+187. When would you use `OnPush`?
+188. How would you prevent unnecessary component re-renders?
+189. How would you implement lazy loading?
+190. How would you implement code splitting?
+191. How would you display thousands of records efficiently?
+192. How would you implement pagination?
+193. How would you optimize Angular application startup time?
+194. How would you implement frontend caching?
+
+---
+
+## 7.4 Angular + API Integration
+
+195. The API works in Postman but fails from Angular. What would you investigate?
+196. How would you handle CORS?
+197. How would you handle API errors globally?
+198. How would you implement an HTTP interceptor?
+199. How would you refresh an expired JWT token?
+200. How would you mock APIs when the backend is not ready?
+201. How would you continue frontend development when backend APIs are unavailable?
+
+---
+
+# 8. Azure Cloud
+
+## 8.1 Core Azure Services
+
+202. Explain Azure App Service.
+203. When would you use Azure Functions?
+204. What are different Azure Function triggers?
+205. Explain Azure Storage.
+206. Difference between Blob, Queue, Table, and File Storage.
+207. Explain Azure SQL Database.
+208. Explain Azure Service Bus.
+209. Queue vs Topic/Subscription in Service Bus.
+210. Explain Azure API Management.
+211. Explain Azure Key Vault.
+212. Explain Microsoft Entra ID.
+213. Explain Azure Monitor and Application Insights.
+214. What is AKS?
+215. When would you use containers instead of App Service?
+216. When would you use Azure Functions vs App Service vs AKS?
+
+---
+
+## 8.2 Azure Functions
+
+217. What is an Azure Function?
+218. Explain HTTP, Timer, Queue, Service Bus, and Blob triggers.
+219. What is the difference between Consumption, Premium, and Dedicated hosting?
+220. How would you handle a Function timing out?
+221. How would you make an Azure Function scalable?
+222. How would you implement retry and error handling?
+223. How would you prevent duplicate processing?
+224. How would you monitor an Azure Function?
+225. How would you handle long-running operations?
+
+---
+
+# 9. Azure Service Bus / Event-Driven Architecture
+
+226. What is Azure Service Bus?
+227. Queue vs Topic and Subscription.
+228. What is a Dead Letter Queue?
+229. What is message lock duration?
+230. What is PeekLock?
+231. What happens when message processing fails?
+232. How would you implement retry?
+233. How would you handle duplicate messages?
+234. What is idempotent message processing?
+235. How would you process messages in batches?
+236. How would you apply throttling so consumers are not overloaded?
+237. How would you handle poison messages?
+238. How would you maintain message ordering?
+239. What is competing consumer pattern?
+240. How would you design an event-driven microservices architecture using Service Bus?
+
+---
+
+# 10. Microservices & Distributed Systems
+
+241. What is a Microservice?
+242. Monolith vs Modular Monolith vs Microservices.
+243. How do two microservices communicate?
+244. Synchronous vs asynchronous communication.
+245. REST vs messaging.
+246. What is Service Discovery?
+247. What is an API Gateway?
+248. Explain Circuit Breaker Pattern.
+249. Explain Retry Pattern.
+250. What is Timeout Pattern?
+251. What is Bulkhead Pattern?
+252. How would you handle failure of one microservice?
+253. How would you maintain data consistency across microservices?
+254. Explain Saga Pattern.
+255. Explain CQRS.
+256. How can CQRS work with Azure Service Bus?
+257. What is eventual consistency?
+258. How would you implement distributed tracing?
+
+---
+
+# 11. System Design / Architecture
+
+## 11.1 Architecture Questions
+
+259. Explain the complete flow of your application:
+
+**Angular → ASP.NET Core API → Business/Application Layer → Database**
+
+260. How would you design a scalable ASP.NET Core Web API?
+261. How would you design a highly available application?
+262. How would you design a fault-tolerant application?
+263. How would you design for millions of users?
+264. How would you identify system bottlenecks?
+265. How would you choose between synchronous and asynchronous processing?
+266. How would you decide between SQL and NoSQL?
+267. How would you decide between REST and messaging?
+268. How would you design caching?
+269. How would you design authentication and authorization?
+270. How would you design logging and monitoring?
+271. How would you design disaster recovery?
+272. How would you design an application for horizontal scalability?
+
+---
+
+## 11.2 Architecture Decision Making
+
+273. Two engineers propose different architectural approaches. How would you decide?
+274. How do you evaluate architecture trade-offs?
+275. How do you document an architecture decision?
+276. What is an ADR?
+277. How do you balance performance, scalability, complexity, cost, and maintainability?
+278. Describe an architectural decision you made in a real project.
+279. Describe a technical decision that you later changed. Why?
+
+---
+
+# 12. GenAI / Generative AI
+
+## 12.1 Fundamentals
+
+280. What is Generative AI?
+281. What is an LLM?
+282. What are tokens?
+283. What is a context window?
+284. What is temperature?
+285. What is hallucination?
+286. What is prompt engineering?
+287. Explain zero-shot, one-shot, and few-shot prompting.
+
+---
+
+## 12.2 RAG / Vector Search
+
+288. What is RAG?
+289. Why do we need RAG?
+290. Explain the complete RAG architecture.
+291. What are embeddings?
+292. Embeddings vs Vector Search.
+293. What is a Vector Database?
+294. What is Azure AI Search?
+295. Explain semantic search vs keyword search.
+296. What is hybrid search?
+297. How would you improve poor RAG results?
+298. What causes hallucination in RAG?
+299. How would you evaluate a RAG application?
+
+---
+
+# 13. AI Agents / Agentic AI
+
+300. What is an AI Agent?
+301. LLM vs AI Agent.
+302. What is Agentic AI?
+303. How would you build an AI Agent?
+304. What components are required for an enterprise AI Agent?
+305. What is tool calling?
+306. How would you connect an LLM to enterprise APIs?
+307. How would an agent decide which tool to use?
+308. How would you control an agent's permissions?
+309. How would you prevent an AI agent from performing unauthorized actions?
+310. What is Semantic Kernel?
+311. How can Semantic Kernel be used in a .NET application?
+312. What is MCP?
+313. What problem does MCP solve?
+314. How would you design an MCP server for enterprise applications?
+315. Agent vs Workflow — when would you use each?
+
+---
+
+# 14. Azure OpenAI / Azure AI
+
+316. What is Azure OpenAI?
+317. Azure OpenAI vs OpenAI API.
+318. How would you integrate Azure OpenAI into a .NET application?
+319. How would you secure Azure OpenAI access?
+320. How would you manage prompts in an enterprise application?
+321. How would you control token consumption and cost?
+322. How would you implement streaming responses?
+323. How would you monitor AI application usage?
+324. How would you protect sensitive enterprise data?
+325. How would you evaluate AI-generated responses?
+326. How would you implement responsible AI controls?
+
+---
+
+# 15. AI Security
+
+327. How would you secure an AI application?
+328. What is prompt injection?
+329. How would you defend against prompt injection?
+330. How would you prevent sensitive data leakage?
+331. How would you implement authorization for AI tools?
+332. How would you prevent an agent from calling unauthorized APIs?
+333. How would you protect PII in prompts and responses?
+334. How would you audit AI actions?
+335. How would you implement human approval for high-risk actions?
+
+---
+
+# 16. Production Troubleshooting Scenarios
+
+For every scenario, answer using:
+
+**PROBLEM → INVESTIGATION → DECISION → IMPLEMENTATION → TRADE-OFF → IMPACT**
+
+---
+
+## Scenario 1 — API Suddenly Becomes Slow
+
+336. Your API suddenly becomes slow in production. How would you investigate?
+
+Cover:
+
+* Application Insights
+* Request duration
+* Dependency duration
+* Database performance
+* External APIs
+* CPU / memory
+* Thread pool
+* Connection pool
+* Logs
+* Recent deployments
+* Traffic increase
+* Caching
+
+---
+
+## Scenario 2 — Database Query Becomes Expensive
+
+337. A SQL query that was previously fast becomes slow. What would you investigate?
+
+Cover:
+
+* Execution plan
+* Indexes
+* Statistics
+* Query changes
+* Data volume
+* Blocking
+* Deadlocks
+* Parameter sniffing
+* Missing indexes
+* Table scans
+
+---
+
+## Scenario 3 — Azure Function Timeout
+
+338. An Azure Function starts timing out. How would you investigate?
+
+Cover:
+
+* Function execution time
+* Dependency latency
+* Database
+* External API
+* Message processing
+* Scaling
+* Function hosting plan
+* Retry behavior
+* Long-running operations
+* Durable Functions if appropriate
+
+---
+
+## Scenario 4 — Microservice Unavailable
+
+339. One microservice becomes unavailable. How should the rest of the system behave?
+
+Discuss:
+
+* Timeout
+* Retry
+* Circuit Breaker
+* Fallback
+* Queue-based decoupling
+* Health checks
+* Monitoring
+* Alerting
+* Graceful degradation
+
+---
+
+## Scenario 5 — AI Hallucination
+
+340. Your AI application is generating incorrect answers. How would you investigate?
+
+Consider:
+
+* Prompt quality
+* Context quality
+* Retrieval quality
+* Embeddings
+* Chunking
+* Search ranking
+* Temperature
+* Grounding
+* Source citations
+* Evaluation dataset
+* Guardrails
+
+---
+
+## Scenario 6 — Sensitive Data Exposure
+
+341. An AI application exposes sensitive enterprise information. What would you do?
+
+Consider:
+
+* Authentication
+* Authorization
+* Data filtering
+* Document-level security
+* User identity
+* Prompt injection
+* PII masking
+* Retrieval permissions
+* Audit logging
+* Tool permissions
+
+---
+
+# 17. Full Application Architecture
+
+342. Explain your application's complete end-to-end architecture.
+
+Be prepared to explain:
+
+```text
+Angular
+   ↓
+API Gateway / APIM
+   ↓
+ASP.NET Core Web API
+   ↓
+Authentication / Authorization
+   ↓
+Application / Business Layer
+   ↓
+Domain Layer
+   ↓
+Infrastructure Layer
+   ↓
+EF Core
+   ↓
+SQL Server
+```
+
+For asynchronous processing:
+
+```text
+ASP.NET Core API
+       ↓
+Azure Service Bus
+       ↓
+Consumer / Azure Function
+       ↓
+Business Processing
+       ↓
+Database / External Service
+```
+
+For AI:
+
+```text
+Angular
+   ↓
+ASP.NET Core API
+   ↓
+AI Application Service
+   ↓
+Azure OpenAI
+   ↓
+Azure AI Search / Vector Store
+   ↓
+Enterprise Data
+```
+
+Be prepared to explain:
+
+* Authentication
+* Authorization
+* API Gateway
+* Business logic
+* Database
+* Caching
+* Messaging
+* Retry
+* Circuit breaker
+* Logging
+* Monitoring
+* CI/CD
+* Security
+* Scalability
+* Disaster recovery
+
+---
+
+# 18. CI/CD & DevOps
+
+343. Explain how your application goes from **code commit to production**.
+344. What happens in your CI/CD pipeline?
+345. How do you build a .NET application in Azure DevOps?
+346. How do you run unit tests in CI?
+347. How do you perform code quality checks?
+348. How do you manage configuration across environments?
+349. How do you manage secrets?
+350. How do you deploy to Azure?
+351. What is Blue-Green Deployment?
+352. What is Canary Deployment?
+353. How would you roll back a failed deployment?
+354. How would you implement deployment approvals?
+355. How would you monitor an application after deployment?
+
+---
+
+# 19. Senior / Architect Behavioral & Leadership Questions
+
+356. Tell me about yourself and your current responsibilities.
+357. Describe your most complex technical problem.
+358. Tell me about an architectural decision you made.
+359. Two engineers disagree on architecture. How do you resolve it?
+360. Tell me about a production issue you handled.
+361. Tell me about a performance problem you solved.
+362. Tell me about a technical debt problem you addressed.
+363. How do you mentor junior developers?
+364. How do you perform code reviews?
+365. How do you ensure coding standards across a team?
+366. How do you balance delivery deadlines with technical quality?
+367. How do you communicate technical decisions to non-technical stakeholders?
+368. Describe a situation where you disagreed with a technical decision.
+369. How do you decide whether to introduce a new technology?
+370. How do you handle legacy code?
+371. How would you migrate a monolith to microservices?
+372. How do you ensure architecture remains maintainable as the product grows?
+
+---
+
+# 20. Coding & Practical Exercises
+
+Be prepared to implement solutions for:
+
+373. Second-highest salary.
+374. Highest salary by department.
+375. Duplicate records.
+376. Frequency/count using Dictionary.
+377. Two Sum.
+378. Reverse a string.
+379. Find duplicate numbers.
+380. Find missing number.
+381. First non-repeating character.
+382. Valid parentheses.
+383. Merge two sorted arrays.
+384. Binary search.
+385. Sliding window problems.
+386. LINQ filtering and grouping.
+387. Async API calls using `Task.WhenAll()`.
+388. Thread-safe collection implementation.
+389. API pagination.
+390. Retry with exponential backoff.
+391. Producer-consumer processing.
+392. Message batching and throttling.
+
+---
+
+# 21. Interview Answer Framework
+
+For **Senior Developer / Architect** questions, avoid giving only a definition.
+
+Use this structure:
+
+### 1. Definition
+
+Explain the concept in simple terms.
+
+### 2. Why
+
+Explain why it is needed.
+
+### 3. How
+
+Explain how you implement it.
+
+### 4. Real Project Example
+
+Relate it to your actual project experience.
+
+### 5. Trade-offs
+
+Explain advantages and disadvantages.
+
+### 6. Production Considerations
+
+Discuss:
+
+* Performance
+* Scalability
+* Security
+* Reliability
+* Monitoring
+* Maintainability
+
+### 7. Impact
+
+Explain the measurable or practical outcome.
+
+---
+
+# 22. Master Interview Architecture
+
+For most architecture questions, think through these layers:
+
+```text
+                    CLIENT
+                      │
+                      ▼
+               Angular / UI
+                      │
+                      ▼
+              API Management
+                      │
+                      ▼
+             ASP.NET Core API
+                      │
+          ┌───────────┴───────────┐
+          ▼                       ▼
+ Authentication              Validation
+ Authorization
+          │
+          ▼
+       Business
+      / Application
+          │
+     ┌────┴─────┐
+     ▼          ▼
+   Cache      Database
+     │          │
+     └────┬─────┘
+          │
+          ▼
+    External Services
+
+Async Processing:
+
+       API
+        │
+        ▼
+ Azure Service Bus
+        │
+        ▼
+ Consumer / Function
+        │
+        ▼
+ Business Processing
+        │
+        ▼
+ Database / Service
+```
+
+Cross-cutting concerns:
+
+```text
+Security
+Logging
+Monitoring
+Caching
+Exception Handling
+Configuration
+Resilience
+CI/CD
+```
+
+---
+
+# 23. The Senior-Level Mindset
+
+A Senior Developer / Architect should be able to answer questions across four dimensions:
+
+## CODE
+
+* C#
+* .NET
+* LINQ
+* EF Core
+* Async
+* Design Patterns
+* SOLID
+
+## CLOUD
+
+* Azure
+* Functions
+* App Service
+* Service Bus
+* Storage
+* Azure SQL
+* Entra ID
+* Key Vault
+* APIM
+* Monitoring
+
+## ARCHITECTURE
+
+* Clean Architecture
+* Microservices
+* CQRS
+* Event-driven architecture
+* Scalability
+* Resilience
+* Security
+* Performance
+* Distributed systems
+
+## AI
+
+* LLM
+* RAG
+* Embeddings
+* Vector Search
+* Azure OpenAI
+* AI Search
+* Agents
+* Semantic Kernel
+* MCP
+* AI Security
+* AI Evaluation
+
+---
+
+# 24. Final Interview Preparation Checklist
+
+Before an interview, make sure you can explain without notes:
+
+### C# / .NET
+
+* [ ] SOLID
+* [ ] DI Lifetimes
+* [ ] async/await
+* [ ] Task / Task.WhenAll
+* [ ] Collections
+* [ ] Delegates / Events
+* [ ] GC / IDisposable
+* [ ] Design Patterns
+
+### ASP.NET Core
+
+* [ ] Middleware
+* [ ] JWT
+* [ ] Authentication / Authorization
+* [ ] Exception Handling
+* [ ] API Versioning
+* [ ] API Security
+* [ ] API Performance
+* [ ] REST API Design
+
+### EF Core
+
+* [ ] IQueryable / IEnumerable
+* [ ] Change Tracking
+* [ ] AsNoTracking
+* [ ] N+1
+* [ ] Include / Projection
+* [ ] Transactions
+* [ ] Query Optimization
+
+### SQL
+
+* [ ] Joins
+* [ ] CTE
+* [ ] Window Functions
+* [ ] Indexes
+* [ ] Execution Plans
+* [ ] Transactions
+* [ ] Deadlocks
+* [ ] Query Optimization
+
+### Angular
+
+* [ ] RxJS
+* [ ] switchMap / mergeMap / concatMap
+* [ ] OnPush
+* [ ] Lazy Loading
+* [ ] Performance
+* [ ] Authentication
+* [ ] HTTP Interceptors
+* [ ] API Integration
+
+### Azure
+
+* [ ] App Service
+* [ ] Functions
+* [ ] Service Bus
+* [ ] Storage
+* [ ] Azure SQL
+* [ ] APIM
+* [ ] Key Vault
+* [ ] Entra ID
+* [ ] Application Insights
+* [ ] Containers / AKS
+
+### Architecture
+
+* [ ] Clean Architecture
+* [ ] Microservices
+* [ ] CQRS
+* [ ] Saga
+* [ ] Event Driven
+* [ ] Caching
+* [ ] Resilience
+* [ ] Scalability
+* [ ] Distributed Systems
+
+### GenAI
+
+* [ ] LLM
+* [ ] Prompt Engineering
+* [ ] RAG
+* [ ] Embeddings
+* [ ] Vector Search
+* [ ] Azure AI Search
+* [ ] Azure OpenAI
+* [ ] AI Agents
+* [ ] Semantic Kernel
+* [ ] MCP
+* [ ] AI Security
+* [ ] Evaluation
+
+### Production
+
+* [ ] API slowdown
+* [ ] Database slowdown
+* [ ] Function timeout
+* [ ] Service failure
+* [ ] Message failure
+* [ ] AI hallucination
+* [ ] Sensitive data exposure
+* [ ] Monitoring
+* [ ] Incident handling
+
+---
+
+# Golden Rule for the Interview
+
+For a **Senior Developer / Architect** interview:
+
+> **Don't stop at "What is it?"**
+
+Try to explain:
+
+**What → Why → How → Where I used it → Trade-off → Production impact**
+
+That demonstrates senior-level engineering thinking rather than only theoretical knowledge.
