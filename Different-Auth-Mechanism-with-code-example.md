@@ -75,3 +75,78 @@ I found videos for most of the login types, but no single video covers all of th
 I can also search for English-only or shorter videos, or find official Microsoft Learn labs for any one method.
 
 Sources: [[YouTube search results](https://www.youtube.com/results?search_query=angular+msal+entra+id+asp.net+core+api)](https://www.youtube.com/results?search_query=angular+msal+entra+id+asp.net+core+api)
+
+
+
+
+<html><head></head><body><h1>OIDC, OAuth 2.0 and Entra ID with Angular</h1>
+<h2>1. How the three pieces relate</h2>
+<pre><code>┌────────────────────────────────────────────────────────────┐
+│  IDENTITY PROVIDER (IdP): Microsoft Entra ID               │
+│  = the actual server and product that logs users in        │
+│                                                            │
+│   ┌────────────────────────────────────────────────────┐   │
+│   │  OpenID Connect (OIDC)  = WHO is the user?         │   │
+│   │  adds: ID token, userinfo, openid/profile scopes   │   │
+│   │   ┌────────────────────────────────────────────┐   │   │
+│   │   │  OAuth 2.0  = WHAT may the app access?     │   │   │
+│   │   │  gives: access token, refresh token, scopes│   │   │
+│   │   └────────────────────────────────────────────┘   │   │
+│   └────────────────────────────────────────────────────┘   │
+└────────────────────────────────────────────────────────────┘
+</code></pre>
+
+  | OAuth 2.0 | OIDC | Entra ID (IdP)
+-- | -- | -- | --
+What it is | A framework (rules) | A layer on top of OAuth 2.0 | The product that implements both
+Answers | "May this app call this API?" | "Who just logged in?" | Holds users, passwords, MFA, keys
+Token it gives | Access token (for the API) | ID token (for the app) | Issues and signs both
+Used by | The API | The Angular app | Everyone trusts it
+
+
+<h2>4. Setup in Entra ID (two registrations)</h2>
+<ol>
+<li><strong>API registration:</strong> <em>Expose an API</em> → Application ID URI <code>api://&lt;api-id&gt;</code> → add scope <code>access_as_user</code>.</li>
+<li><strong>SPA registration:</strong> platform <em>Single-page application</em>, redirect URI <code>http://localhost:4200</code>. Under <em>API permissions</em>, add the API's scope.</li>
+</ol>
+<h2>5. Angular (MSAL) side</h2>
+<pre><code class="language-ts">// app.config.ts
+const msalInstance = new PublicClientApplication({
+  auth: {
+    clientId: '&lt;spa-client-id&gt;',
+    authority: 'https://login.microsoftonline.com/&lt;tenant-id&gt;',
+    redirectUri: 'http://localhost:4200',
+  },
+});
+
+MsalModule.forRoot(
+  msalInstance,
+  { interactionType: InteractionType.Redirect,
+    authRequest: { scopes: ['openid', 'profile', 'api://&lt;api-id&gt;/access_as_user'] } },
+  { interactionType: InteractionType.Redirect,
+    protectedResourceMap: new Map([
+      ['https://localhost:7001/api', ['api://&lt;api-id&gt;/access_as_user']],
+    ]) });
+// MsalInterceptor attaches the access token to calls going to /api
+// MsalGuard on routes forces login
+</code></pre>
+<p>MSAL generates the PKCE values, handles the redirect, stores tokens and refreshes them silently, so you write no OAuth code yourself.</p>
+<h2>6. .NET API side</h2>
+<pre><code class="language-csharp">builder.Services.AddMicrosoftIdentityWebApiAuthentication(builder.Configuration); // AzureAd section
+// appsettings.json: "AzureAd": { "Instance", "TenantId", "ClientId": "&lt;api-id&gt;", "Audience": "api://&lt;api-id&gt;" }
+
+[Authorize]
+[RequiredScope("access_as_user")]      // OAuth 2.0 scope check
+[HttpGet("api/orders")]
+public IActionResult Get() =&gt; Ok(User.Identity!.Name);
+</code></pre>
+<p>The API never calls Entra on each request. It downloads Entra's public keys once (JWKS), caches them, and verifies the signature locally.</p>
+<h2>7. Memory trick</h2>
+<blockquote>
+<p><strong>IdP = the bank. OAuth 2.0 = the key card (access token) that opens one door. OIDC = the ID badge (ID token) that says who you are. PKCE = a secret handshake so nobody else can use your receipt.</strong></p>
+</blockquote>
+<h2>8. 30-second interview answer</h2>
+<blockquote>
+<p>"Entra ID is the identity provider. It implements OAuth 2.0 for authorization and OpenID Connect for authentication. In Angular, MSAL starts the Authorization Code flow with PKCE: the user logs in at Entra with MFA, Angular receives a code and swaps it for an ID token, an access token and a refresh token. The ID token tells Angular who the user is. The access token goes to my .NET API as a Bearer token, and the API validates the signature, issuer, audience, expiry and scope. The API never sees the password and never calls Entra per request."</p>
+</blockquote>
+<p>I can add this to your interview notes doc, with a drawn version of the flow diagram like the whiteboard one.</p></body></html>
